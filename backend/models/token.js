@@ -24,7 +24,9 @@
 // });
 
 // module.exports = mongoose.model('Token', TokenSchema);
-// backend/models/Token.js
+
+// DB setup - Token Model for Client Portal Queue Management
+// backend/models/token.js
 const mongoose = require('mongoose');
 
 const tokenSchema = new mongoose.Schema({

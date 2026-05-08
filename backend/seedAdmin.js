@@ -1,4 +1,5 @@
 // backend/seedAdmin.js
+// DB setup - Database seeding script for initial admin and staff users
 require('dotenv').config();
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
@@ -48,15 +49,14 @@ const seedAdmin = async () => {
     for (const sd of staffData) {
       const existingStaff = await User.findOne({ email: sd.email });
       if (!existingStaff) {
+        // DB setup - Hash password and save staff user to database
         const hashedPassword = await bcrypt.hash(sd.password, salt);
         const staffUser = new User({
           name: sd.name,
           email: sd.email,
           password: hashedPassword,
-          role: 'staff',
-          department: sd.dept,
-          status: 'available',
-          seen: 0
+          role: 'doctor',
+          department: sd.dept
         });
         await staffUser.save();
         staffCreated++;

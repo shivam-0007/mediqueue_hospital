@@ -12,14 +12,15 @@ const {
   updatePatientPriority,
   completePatient,
   removePatient,
-  getAnalytics
+  getAnalytics,
+  checkTokenStatus
 } = require('../controllers/queueController');
 
 // Register new patient
 router.post('/register', registerPatient);
 
 // Call next patient in queue
-router.post('/call-next', callNextPatient);
+router.put('/call-next', callNextPatient);
 
 // Call specific patient
 router.put('/call/:id', callSpecificPatient);
@@ -33,14 +34,17 @@ router.get('/history/:department', getPatientHistory);
 // Get live queue (all waiting and called patients)
 router.get('/live', getLiveQueue);
 
+// Check token status
+router.get('/check', checkTokenStatus);
+
 // Update patient priority
 router.put('/priority/:id', protect, updatePatientPriority);
 
 // Mark patient as complete
-router.put('/:id/complete', protect, completePatient);
+router.put('/complete/:id', completePatient);
 
 // Remove patient from queue
-router.delete('/:id', protect, removePatient);
+router.delete('/:id', removePatient);
 
 // Get analytics
 router.get('/analytics', getAnalytics);

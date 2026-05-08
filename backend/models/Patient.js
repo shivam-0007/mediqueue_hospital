@@ -6,6 +6,10 @@ const PatientSchema = new mongoose.Schema({
     type: String,
     required: true
   },
+  age: {
+    type: Number,
+    default: null
+  },
   token: {
     type: String,
     unique: true,
@@ -33,7 +37,7 @@ const PatientSchema = new mongoose.Schema({
     type: Number,
     default: 5 // in minutes
   },
-  createdAt: {
+  arrivedAt: {
     type: Date,
     default: Date.now
   },
